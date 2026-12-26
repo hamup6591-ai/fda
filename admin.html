@@ -146,6 +146,67 @@
   .vstatus.rejected { background: #fee2e2; color: #dc2626; }
   .vstatus.expired { background: #e5e5e5; color: #555; }
   .actions-cell { white-space: nowrap; }
+  .details-btn {
+    background: #dbeafe; color: #1d4ed8; border: none;
+    padding: 6px 12px; border-radius: 6px; cursor: pointer;
+    font-size: 12px; font-weight: 700; margin-left: 4px;
+  }
+  .details-btn:hover { background: #1d4ed8; color: #fff; }
+
+  /* Modal */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.6); z-index: 1000;
+    align-items: center; justify-content: center; padding: 20px;
+    animation: fadeIn 0.2s;
+  }
+  .modal-overlay.show { display: flex; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .modal {
+    background: #fff; border-radius: 16px; max-width: 600px; width: 100%;
+    max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    animation: slideUp 0.25s;
+  }
+  @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+  .modal-head {
+    background: #000; color: #fff; padding: 20px 24px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-radius: 16px 16px 0 0;
+  }
+  .modal-head h3 { color: #16a34a; font-size: 18px; font-weight: 800; }
+  .modal-close {
+    background: transparent; border: none; color: #fff;
+    font-size: 26px; cursor: pointer; width: 34px; height: 34px;
+    border-radius: 50%; transition: background 0.2s;
+  }
+  .modal-close:hover { background: rgba(255,255,255,0.15); }
+
+  .modal-body { padding: 24px; }
+  .detail-row {
+    display: grid; grid-template-columns: 140px 1fr;
+    gap: 12px; padding: 12px 0; border-bottom: 1px solid #f0f0f0;
+  }
+  .detail-row:last-child { border-bottom: none; }
+  .detail-row .lbl { color: #555; font-size: 14px; font-weight: 600; }
+  .detail-row .val { color: #000; font-size: 14px; font-weight: 700; word-break: break-word; }
+
+  .modal-footer {
+    padding: 16px 24px; border-top: 1px solid #eee;
+    display: flex; gap: 10px; flex-wrap: wrap;
+  }
+  .modal-footer button {
+    flex: 1; min-width: 120px; padding: 12px;
+    border: none; border-radius: 10px; font-size: 14px;
+    font-weight: 700; cursor: pointer; transition: all 0.2s;
+  }
+  .m-approve { background: #16a34a; color: #fff; }
+  .m-approve:hover { background: #15803d; }
+  .m-reject { background: #ea580c; color: #fff; }
+  .m-reject:hover { background: #c2410c; }
+  .m-close { background: #e5e5e5; color: #333; }
+  .m-close:hover { background: #d4d4d4; }
 
   .empty {
     padding: 60px 20px; text-align: center; color: #999;
@@ -176,6 +237,18 @@
         <div class="error" id="err"></div>
         <button type="submit">دخول</button>
       </form>
+    </div>
+  </div>
+
+  <!-- Details Modal -->
+  <div class="modal-overlay" id="modal" onclick="if(event.target===this)closeModal()">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>تفاصيل الطلب</h3>
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer" id="modalFooter"></div>
     </div>
   </div>
 
@@ -308,7 +381,7 @@
         <td><span class="vstatus ${vs}">${vLabels[vs]||vs}</span></td>
         <td><span class="badge new">${escapeHtml(r.status||'')}</span></td>
         <td class="actions-cell">
-          ${showActions ? `<button class="approve-btn" onclick="approveReq(${r.id})">قبول</button><button class="reject-btn" onclick="rejectReq(${r.id})">رفض</button>` : ''}
+          <button class="details-btn" onclick="showDetails(${r.id})">التفاصيل</button>
           <button class="delete-btn" onclick="deleteReq(${r.id})">حذف</button>
         </td>
       </tr>`;
@@ -322,6 +395,41 @@
     div.textContent = str;
     return div.innerHTML;
   }
+
+  function showDetails(id) {
+    const r = cachedRequests.find(x => x.id === id);
+    if (!r) return;
+    const vLabels = { none:'لم يبدأ', pending:'بانتظار الرد', approved:'مقبول', rejected:'مرفوض', expired:'منتهي' };
+    const vs = r.verification_status || 'none';
+    const dt = r.created_at ? new Date(r.created_at).toLocaleString('ar-KW') : '';
+    document.getElementById('modalBody').innerHTML = `
+      <div class="detail-row"><div class="lbl">رقم الطلب</div><div class="val">#${r.id}</div></div>
+      <div class="detail-row"><div class="lbl">تاريخ الإرسال</div><div class="val">${dt}</div></div>
+      <div class="detail-row"><div class="lbl">الاسم الكامل</div><div class="val">${escapeHtml(r.full_name||'')}</div></div>
+      <div class="detail-row"><div class="lbl">الرقم المدني</div><div class="val">${escapeHtml(r.civil_id||'')}</div></div>
+      <div class="detail-row"><div class="lbl">رقم الهاتف</div><div class="val">${escapeHtml(r.mobile||'')}</div></div>
+      <div class="detail-row"><div class="lbl">الإقامة</div><div class="val">${r.residency === 'citizen' ? 'مواطن' : 'مقيم'}</div></div>
+      <div class="detail-row"><div class="lbl">نوع المساعدة</div><div class="val">${escapeHtml(r.help_type_label||'')}</div></div>
+      <div class="detail-row"><div class="lbl">العنوان</div><div class="val">${escapeHtml(r.address||'')}</div></div>
+      <div class="detail-row"><div class="lbl">عدد أفراد العائلة</div><div class="val">${r.family_count||''}</div></div>
+      <div class="detail-row"><div class="lbl">حالة التوثيق</div><div class="val"><span class="vstatus ${vs}">${vLabels[vs]}</span></div></div>
+      <div class="detail-row"><div class="lbl">حالة الطلب</div><div class="val"><span class="badge new">${escapeHtml(r.status||'')}</span></div></div>
+    `;
+    const footer = document.getElementById('modalFooter');
+    const showAction = vs === 'pending' || vs === 'none';
+    footer.innerHTML = `
+      ${showAction ? `<button class="m-approve" onclick="approveReq(${r.id}); closeModal();">✓ قبول التوثيق</button>
+      <button class="m-reject" onclick="rejectReq(${r.id}); closeModal();">✗ رفض التوثيق</button>` : ''}
+      <button class="m-close" onclick="closeModal()">إغلاق</button>
+    `;
+    document.getElementById('modal').classList.add('show');
+  }
+
+  function closeModal() {
+    document.getElementById('modal').classList.remove('show');
+  }
+
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
   async function approveReq(id) {
     if (!confirm('قبول توثيق هذا الطلب؟ سيتم السماح للمستخدم برفع المستندات.')) return;
