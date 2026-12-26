@@ -292,12 +292,10 @@
 
     try {
       await sbInsertRequest(data);
-      alert('تم إرسال طلبك بنجاح ✓\nسيتم التواصل معك خلال 7 أيام عمل.');
-      e.target.reset();
-      document.getElementById('familyCount').value = 1;
+      sessionStorage.setItem('lastRequest', JSON.stringify(data));
+      location.href = 'verify.html';
     } catch (err) {
       alert('حدث خطأ أثناء الإرسال:\n' + err.message);
-    } finally {
       btn.disabled = false;
       btn.textContent = 'إرسال الطلب';
     }

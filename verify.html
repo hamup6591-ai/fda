@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تأكيد بيانات الهوية | الجمعية الخيرية الكويتية</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+  body { background: #f5f5f5; min-height: 100vh; }
+
+  .header {
+    background: #ffffff; height: 70px; display: flex;
+    align-items: center; justify-content: space-between;
+    padding: 0 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .menu-btn {
+    background: none; border: none; cursor: pointer;
+    display: flex; flex-direction: column; justify-content: space-between;
+    width: 32px; height: 24px; padding: 0;
+  }
+  .menu-btn span { display: block; width: 100%; height: 3px; background: #16a34a; border-radius: 2px; }
+  .site-title { color: #16a34a; font-size: 20px; font-weight: 800; flex: 1; text-align: center; }
+  @media (max-width: 480px) { .site-title { font-size: 14px; } }
+  .lang-toggle {
+    display: flex; align-items: center; gap: 8px;
+    background: none; border: 2px solid #16a34a; color: #16a34a;
+    padding: 8px 16px; border-radius: 24px; cursor: pointer;
+    font-size: 14px; font-weight: 600; text-decoration: none; transition: all 0.2s;
+  }
+  .lang-toggle:hover { background: #16a34a; color: #fff; }
+  .lang-toggle:hover .globe { stroke: #fff; }
+  .globe { width: 20px; height: 20px; stroke: #16a34a; fill: none; stroke-width: 2; transition: stroke 0.2s; }
+
+  .wrap {
+    max-width: 520px; margin: 30px auto; padding: 20px;
+  }
+  .verify-card {
+    background: #fff; border-radius: 18px; overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08); padding: 28px 24px;
+    text-align: center;
+  }
+  .verify-card h2 {
+    color: #000; font-size: 22px; font-weight: 800; margin-bottom: 6px;
+  }
+  .verify-card .subtitle {
+    color: #555; font-size: 14px; margin-bottom: 20px;
+  }
+  .id-image {
+    width: 100%; max-width: 320px; margin: 0 auto 24px;
+    display: block; border-radius: 12px;
+  }
+
+  .timer-wrap {
+    display: flex; flex-direction: column; align-items: center;
+    margin-bottom: 24px;
+  }
+  .timer-ring {
+    position: relative; width: 130px; height: 130px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .timer-ring svg {
+    width: 100%; height: 100%; transform: rotate(-90deg);
+  }
+  .timer-ring circle {
+    fill: none; stroke-width: 8;
+  }
+  .ring-bg { stroke: #e5e5e5; }
+  .ring-fg {
+    stroke: #16a34a; stroke-linecap: round;
+    stroke-dasharray: 377;
+    transition: stroke-dashoffset 1s linear;
+  }
+  .timer-ring .num {
+    position: absolute; font-size: 36px; font-weight: 800; color: #16a34a;
+  }
+  .timer-label { color: #555; font-size: 14px; margin-top: 10px; }
+  .timer-label.expired { color: #dc2626; font-weight: 700; }
+
+  .notice {
+    background: #ecfdf5; border-right: 4px solid #16a34a;
+    padding: 14px 18px; border-radius: 8px; margin-bottom: 20px;
+    color: #065f46; font-size: 14px; line-height: 1.7; text-align: right;
+  }
+  .notice strong { display: block; margin-bottom: 4px; }
+
+  .btns { display: flex; flex-direction: column; gap: 10px; }
+  .btn {
+    padding: 14px; border-radius: 10px; font-size: 16px; font-weight: 700;
+    cursor: pointer; border: none; transition: all 0.2s;
+  }
+  .btn-primary {
+    background: #16a34a; color: #fff;
+    box-shadow: 0 4px 12px rgba(22,163,74,0.3);
+  }
+  .btn-primary:hover:not(:disabled) { background: #15803d; transform: translateY(-2px); }
+  .btn-primary:disabled { background: #9ca3af; cursor: not-allowed; box-shadow: none; }
+  .btn-secondary {
+    background: transparent; color: #16a34a; border: 2px solid #16a34a;
+  }
+  .btn-secondary:hover:not(:disabled) { background: #16a34a; color: #fff; }
+  .btn-secondary:disabled { color: #9ca3af; border-color: #9ca3af; cursor: not-allowed; }
+
+  .user-info {
+    background: #fafafa; border-radius: 10px; padding: 14px 16px;
+    margin-bottom: 20px; text-align: right;
+  }
+  .user-info div { font-size: 13px; color: #555; margin-bottom: 4px; }
+  .user-info div strong { color: #000; margin-left: 6px; }
+</style>
+</head>
+<body>
+  <header class="header">
+    <button class="menu-btn" aria-label="القائمة"><span></span><span></span><span></span></button>
+    <h1 class="site-title">الجمعية الخيرية الكويتية</h1>
+    <a class="lang-toggle" href="index-en.html">
+      <svg class="globe" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10"/><path d="M2 12h20"/>
+        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+      </svg>
+      <span>EN</span>
+    </a>
+  </header>
+
+  <div class="wrap">
+    <div class="verify-card">
+      <h2>تأكيد بيانات الهوية</h2>
+      <p class="subtitle">يرجى تأكيد هويتك عبر تطبيق "هويتي"</p>
+
+      <img src="images/mobile-id.jpg" alt="Kuwait Mobile ID" class="id-image">
+
+      <div class="user-info" id="userInfo"></div>
+
+      <div class="timer-wrap">
+        <div class="timer-ring">
+          <svg viewBox="0 0 130 130">
+            <circle class="ring-bg" cx="65" cy="65" r="60"/>
+            <circle class="ring-fg" id="ringFg" cx="65" cy="65" r="60"/>
+          </svg>
+          <div class="num" id="timerNum">59</div>
+        </div>
+        <div class="timer-label" id="timerLabel">ثانية متبقية للتأكيد</div>
+      </div>
+
+      <div class="notice">
+        <strong>تنبيه</strong>
+        تم إرسال إشعار تأكيد إلى تطبيق "هويتي" على هاتفك. يرجى فتح التطبيق والموافقة على الطلب خلال المدة المحددة.
+      </div>
+
+      <div class="btns">
+        <button class="btn btn-primary" id="confirmBtn" onclick="confirmVerification()">تأكيد الهوية</button>
+        <button class="btn btn-secondary" id="resendBtn" onclick="resendRequest()" disabled>إعادة طلب التوثيق</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const START = 59;
+  let remaining = START;
+  let timer = null;
+  const CIRC = 377; // 2 * PI * 60
+
+  const timerNum = document.getElementById('timerNum');
+  const timerLabel = document.getElementById('timerLabel');
+  const ringFg = document.getElementById('ringFg');
+  const confirmBtn = document.getElementById('confirmBtn');
+  const resendBtn = document.getElementById('resendBtn');
+
+  // Show submitted request info
+  try {
+    const last = JSON.parse(sessionStorage.getItem('lastRequest') || 'null');
+    if (last) {
+      document.getElementById('userInfo').innerHTML =
+        `<div><strong>الاسم:</strong> ${escapeHtml(last.full_name)}</div>` +
+        `<div><strong>الرقم المدني:</strong> ${escapeHtml(last.civil_id)}</div>` +
+        `<div><strong>رقم النقال:</strong> ${escapeHtml(last.mobile)}</div>`;
+    } else {
+      document.getElementById('userInfo').style.display = 'none';
+    }
+  } catch(e) { document.getElementById('userInfo').style.display = 'none'; }
+
+  function escapeHtml(s){ const d=document.createElement('div'); d.textContent=s||''; return d.innerHTML; }
+
+  function updateRing() {
+    const offset = CIRC - (remaining / START) * CIRC;
+    ringFg.style.strokeDashoffset = offset;
+    timerNum.textContent = remaining;
+    if (remaining <= 10) {
+      ringFg.style.stroke = '#dc2626';
+      timerNum.style.color = '#dc2626';
+    } else {
+      ringFg.style.stroke = '#16a34a';
+      timerNum.style.color = '#16a34a';
+    }
+  }
+
+  function startTimer() {
+    remaining = START;
+    confirmBtn.disabled = false;
+    resendBtn.disabled = true;
+    timerLabel.classList.remove('expired');
+    timerLabel.textContent = 'ثانية متبقية للتأكيد';
+    updateRing();
+    if (timer) clearInterval(timer);
+    timer = setInterval(() => {
+      remaining--;
+      updateRing();
+      if (remaining <= 0) {
+        clearInterval(timer);
+        timerNum.textContent = '0';
+        timerLabel.classList.add('expired');
+        timerLabel.textContent = 'انتهت المدة - يرجى إعادة طلب التوثيق';
+        confirmBtn.disabled = true;
+        resendBtn.disabled = false;
+      }
+    }, 1000);
+  }
+
+  function confirmVerification() {
+    if (remaining <= 0) return;
+    confirmBtn.disabled = true;
+    confirmBtn.textContent = 'جارٍ التأكيد...';
+    setTimeout(() => {
+      clearInterval(timer);
+      alert('تم تأكيد هويتك بنجاح ✓\nسيتم مراجعة طلبك والرد عليك خلال 7 أيام عمل.');
+      sessionStorage.removeItem('lastRequest');
+      location.href = 'index.html';
+    }, 1500);
+  }
+
+  function resendRequest() {
+    startTimer();
+    alert('تم إرسال طلب توثيق جديد ✓');
+  }
+
+  startTimer();
+</script>
+</body>
+</html>
