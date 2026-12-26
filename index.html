@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FDA</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+  body { background: #f5f5f5; min-height: 100vh; }
+
+  .header {
+    background: #ffffff;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .menu-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 32px;
+    height: 24px;
+    padding: 0;
+  }
+  .menu-btn span {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background: #16a34a;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+  }
+
+  .lang-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: 2px solid #16a34a;
+    color: #16a34a;
+    padding: 8px 16px;
+    border-radius: 24px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+  }
+  .lang-toggle:hover {
+    background: #16a34a;
+    color: #fff;
+  }
+  .lang-toggle:hover .globe { stroke: #fff; }
+  .globe {
+    width: 20px;
+    height: 20px;
+    stroke: #16a34a;
+    fill: none;
+    stroke-width: 2;
+    transition: stroke 0.2s ease;
+  }
+
+  .content {
+    padding: 40px 24px;
+    text-align: center;
+    color: #333;
+  }
+</style>
+</head>
+<body>
+  <header class="header">
+    <button class="menu-btn" aria-label="القائمة">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <button class="lang-toggle" id="langBtn">
+      <svg class="globe" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10"/>
+        <path d="M2 12h20"/>
+        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+      </svg>
+      <span id="langLabel">EN</span>
+    </button>
+  </header>
+
+  <main class="content">
+    <h1>مرحباً</h1>
+  </main>
+
+<script>
+  const btn = document.getElementById('langBtn');
+  const label = document.getElementById('langLabel');
+  btn.addEventListener('click', () => {
+    const html = document.documentElement;
+    if (html.lang === 'ar') {
+      html.lang = 'en'; html.dir = 'ltr'; label.textContent = 'AR';
+    } else {
+      html.lang = 'ar'; html.dir = 'rtl'; label.textContent = 'EN';
+    }
+  });
+</script>
+</body>
+</html>
