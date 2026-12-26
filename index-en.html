@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuwait Charity Association</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+  body { background: #f5f5f5; min-height: 100vh; }
+
+  .header {
+    background: #ffffff; height: 70px; display: flex;
+    align-items: center; justify-content: space-between;
+    padding: 0 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .menu-btn {
+    background: none; border: none; cursor: pointer;
+    display: flex; flex-direction: column; justify-content: space-between;
+    width: 32px; height: 24px; padding: 0;
+  }
+  .menu-btn span { display: block; width: 100%; height: 3px; background: #16a34a; border-radius: 2px; }
+
+  .site-title { color: #16a34a; font-size: 20px; font-weight: 800; flex: 1; text-align: center; }
+  @media (max-width: 480px) { .site-title { font-size: 14px; } }
+
+  .lang-toggle {
+    display: flex; align-items: center; gap: 8px;
+    background: none; border: 2px solid #16a34a; color: #16a34a;
+    padding: 8px 16px; border-radius: 24px; cursor: pointer;
+    font-size: 14px; font-weight: 600; text-decoration: none; transition: all 0.2s ease;
+  }
+  .lang-toggle:hover { background: #16a34a; color: #fff; }
+  .lang-toggle:hover .globe { stroke: #fff; }
+  .globe { width: 20px; height: 20px; stroke: #16a34a; fill: none; stroke-width: 2; transition: stroke 0.2s; }
+
+  .banner { width: 100%; background: #fff; display: flex; justify-content: center; padding: 12px; }
+  .banner img { max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+
+  .hero {
+    max-width: 1100px; margin: 30px auto; padding: 50px 24px;
+    background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+    color: #fff; border-radius: 16px; text-align: center;
+    box-shadow: 0 8px 24px rgba(22,163,74,0.2);
+  }
+  .hero h1 { font-size: 36px; font-weight: 800; margin-bottom: 16px; }
+  .hero p { font-size: 18px; line-height: 1.7; max-width: 800px; margin: 0 auto 24px; opacity: 0.95; }
+  .hero .btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .hero .btns a {
+    background: #fff; color: #16a34a; padding: 12px 28px; border-radius: 30px;
+    text-decoration: none; font-weight: 700; transition: transform 0.2s;
+  }
+  .hero .btns a:hover { transform: translateY(-2px); }
+  .hero .btns a.outline { background: transparent; color: #fff; border: 2px solid #fff; }
+
+  .actions {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px; max-width: 1100px; margin: 24px auto; padding: 0 16px;
+  }
+  .action-btn {
+    background: #fff; border: 2px solid #16a34a; color: #16a34a;
+    padding: 20px 24px; border-radius: 12px; font-size: 16px; font-weight: 700;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    gap: 10px; transition: all 0.25s ease; box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    text-decoration: none;
+  }
+  .action-btn:hover {
+    background: #16a34a; color: #fff; transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(22,163,74,0.3);
+  }
+  .action-btn svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+  .section {
+    max-width: 1100px; margin: 40px auto; padding: 32px 24px;
+    background: #fff; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  }
+  .section h2 {
+    color: #000; font-size: 26px; font-weight: 800; margin-bottom: 20px;
+    text-align: center; padding-bottom: 12px;
+  }
+  .section h2::after {
+    content: ""; display: block; width: 80px; height: 3px;
+    background: #16a34a; margin: 12px auto 0; border-radius: 2px;
+  }
+  .section p { color: #000; font-size: 16px; line-height: 1.9; text-align: justify; margin-bottom: 14px; }
+  .section h3 { color: #000; font-size: 18px; font-weight: 700; margin: 18px 0 10px; }
+  .section ul { list-style: none; padding: 0; }
+  .section ul li { color: #000; padding: 8px 0 8px 24px; position: relative; line-height: 1.7; }
+  .section ul li::before { content: "•"; color: #16a34a; font-size: 22px; position: absolute; left: 0; top: 4px; }
+
+  .stats {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px; max-width: 1100px; margin: 40px auto; padding: 0 16px;
+  }
+  .stat {
+    background: #fff; padding: 28px 20px; border-radius: 12px; text-align: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06); border-bottom: 4px solid #16a34a;
+  }
+  .stat .num { color: #16a34a; font-size: 34px; font-weight: 800; margin-bottom: 6px; }
+  .stat .lbl { color: #333; font-size: 14px; font-weight: 600; }
+
+  .services { max-width: 1100px; margin: 40px auto; padding: 0 16px; }
+  .services-title { text-align: center; color: #000; font-size: 26px; font-weight: 800; margin-bottom: 8px; }
+  .services-sub { text-align: center; color: #555; font-size: 15px; margin-bottom: 30px; }
+  .services-title::after { content: ""; display: block; width: 80px; height: 3px; background: #16a34a; margin: 12px auto 0; border-radius: 2px; }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .service-card {
+    background: #fff; border-radius: 12px; padding: 24px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06); border-top: 4px solid #16a34a;
+    transition: transform 0.25s, box-shadow 0.25s; display: flex; flex-direction: column;
+  }
+  .service-card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0,0,0,0.12); }
+  .service-icon {
+    width: 56px; height: 56px; background: #e8f7ee; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; margin-bottom: 16px;
+  }
+  .service-icon svg { width: 28px; height: 28px; stroke: #16a34a; fill: none; stroke-width: 2; }
+  .service-card h3 { color: #000; font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+  .service-card p { color: #444; font-size: 14px; line-height: 1.8; flex: 1; margin-bottom: 14px; }
+  .service-card a { color: #16a34a; text-decoration: none; font-weight: 700; font-size: 14px; }
+  .service-card a:hover { text-decoration: underline; }
+
+  .how {
+    max-width: 1100px; margin: 40px auto; padding: 0 16px;
+  }
+  .how-title { text-align: center; color: #000; font-size: 26px; font-weight: 800; margin-bottom: 30px; }
+  .how-title::after { content: ""; display: block; width: 80px; height: 3px; background: #16a34a; margin: 12px auto 0; border-radius: 2px; }
+  .how-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;
+  }
+  .how-step {
+    background: #fff; padding: 24px; border-radius: 12px; text-align: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06); position: relative;
+  }
+  .how-step .step-num {
+    width: 44px; height: 44px; background: #16a34a; color: #fff;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 800; margin: 0 auto 14px;
+  }
+  .how-step h4 { color: #000; font-size: 17px; margin-bottom: 8px; }
+  .how-step p { color: #555; font-size: 14px; line-height: 1.7; }
+
+  .faq {
+    max-width: 900px; margin: 40px auto; padding: 0 16px;
+  }
+  .faq-title { text-align: center; color: #000; font-size: 26px; font-weight: 800; margin-bottom: 30px; }
+  .faq-title::after { content: ""; display: block; width: 80px; height: 3px; background: #16a34a; margin: 12px auto 0; border-radius: 2px; }
+  .faq details {
+    background: #fff; margin-bottom: 12px; padding: 18px 22px; border-radius: 10px;
+    border-left: 4px solid #16a34a; box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+  }
+  .faq summary { cursor: pointer; font-weight: 700; color: #000; font-size: 16px; }
+  .faq details[open] summary { color: #16a34a; margin-bottom: 10px; }
+  .faq p { color: #444; line-height: 1.8; font-size: 14px; }
+
+  .footer { background: #000; color: #fff; padding: 40px 24px 20px; margin-top: 40px; }
+  .footer-grid {
+    max-width: 1100px; margin: 0 auto; display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px;
+  }
+  .footer-col h4 { color: #16a34a; font-size: 18px; margin-bottom: 16px; font-weight: 700; }
+  .footer-col ul { list-style: none; padding: 0; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col a { color: #ddd; text-decoration: none; font-size: 14px; transition: color 0.2s; }
+  .footer-col a:hover { color: #16a34a; }
+  .footer-col p {
+    color: #ddd; font-size: 14px; line-height: 1.8;
+    display: flex; align-items: center; gap: 8px; margin-bottom: 10px;
+  }
+  .footer-col p svg { width: 16px; height: 16px; stroke: #16a34a; fill: none; stroke-width: 2; flex-shrink: 0; }
+  .footer-bottom {
+    max-width: 1100px; margin: 30px auto 0; padding-top: 20px;
+    border-top: 1px solid #333; text-align: center; color: #888; font-size: 13px;
+  }
+</style>
+</head>
+<body>
+  <header class="header">
+    <button class="menu-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+    <h1 class="site-title">Kuwait Charity Association</h1>
+    <a class="lang-toggle" href="index.html">
+      <svg class="globe" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10"/><path d="M2 12h20"/>
+        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+      </svg>
+      <span>AR</span>
+    </a>
+  </header>
+
+  <section class="banner"><img src="images/banner.jpg" alt="Uncle Khaled Al-Essa Al-Saleh Award for Excellence in Charity Work"></section>
+
+  <section class="hero">
+    <h1>Together, We Build Bridges of Goodness</h1>
+    <p>Kuwait Charity Association is a non-profit organization dedicated to serving orphans, widows, students, and families in need, both inside Kuwait and around the world — with transparency, integrity, and lasting impact.</p>
+    <div class="btns">
+      <a href="donate.html">Donate Now</a>
+      <a href="about.html" class="outline">Learn More</a>
+    </div>
+  </section>
+
+  <section class="actions">
+    <a class="action-btn" href="donate.html">
+      <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      Make a Donation
+    </a>
+    <a class="action-btn" href="request.html">
+      <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+      Request Assistance
+    </a>
+    <a class="action-btn" href="report.html">
+      <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      Report a Case in Need
+    </a>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><div class="num">12,500+</div><div class="lbl">Orphans Sponsored</div></div>
+    <div class="stat"><div class="num">8,200+</div><div class="lbl">Widows Supported</div></div>
+    <div class="stat"><div class="num">3,400+</div><div class="lbl">Students Funded</div></div>
+    <div class="stat"><div class="num">25+</div><div class="lbl">Years of Service</div></div>
+  </section>
+
+  <section class="section">
+    <h2>About Kuwait Charity Association</h2>
+    <p>Kuwait Charity Association is a non-profit charitable organization established in the State of Kuwait to provide aid and assistance to those in need, both locally and internationally. We operate under the full supervision of the Ministry of Social Affairs and are committed to the highest standards of transparency and accountability.</p>
+    <p>Our association brings together a dedicated team of volunteers and professionals who work tirelessly to implement humanitarian projects serving low-income families, orphans, patients, and people with special needs. Through diverse programs and strategic initiatives, we respond directly to the pressing needs of our community.</p>
+
+    <h3>Our Mission</h3>
+    <p>To provide humanitarian and charitable support to those in need with transparency and credibility, building strong bridges of goodness between generous donors and the beneficiaries who need them most — creating a society rooted in solidarity and compassion.</p>
+
+    <h3>Our Vision</h3>
+    <p>To be among the leading charitable associations in the State of Kuwait and the wider region, delivering sustainable humanitarian services that elevate human life and dignity.</p>
+
+    <h3>Our Core Values</h3>
+    <ul>
+      <li><strong>Transparency</strong> — every dinar donated is tracked and reported.</li>
+      <li><strong>Integrity</strong> — honoring the trust our donors and beneficiaries place in us.</li>
+      <li><strong>Compassion</strong> — treating every beneficiary with dignity and respect.</li>
+      <li><strong>Sustainability</strong> — building programs that create lasting change, not short-term relief.</li>
+      <li><strong>Collaboration</strong> — partnering with institutions, donors, and volunteers for greater impact.</li>
+    </ul>
+  </section>
+
+  <section class="services">
+    <h2 class="services-title">Our Assistance Programs</h2>
+    <p class="services-sub">Comprehensive support tailored to the needs of orphans, widows, students, and vulnerable communities</p>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <h3>Orphan Sponsorship</h3>
+        <p>A comprehensive monthly sponsorship program for orphans inside and outside Kuwait. Each sponsorship covers food, clothing, quality education, and healthcare — giving every child the dignified upbringing they deserve. Sponsors receive regular updates and photos of their sponsored child.</p>
+        <a href="orphans.html">Sponsorship Details →</a>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+        <h3>Widows Support</h3>
+        <p>Monthly financial aid and in-kind support for widows, combined with vocational rehabilitation programs and small-business startup grants. Our goal is to help each widow achieve economic independence so she can provide for her family with pride.</p>
+        <a href="widows.html">How to Support a Widow →</a>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+        <h3>Student Assistance</h3>
+        <p>Scholarships, tuition coverage for schools and universities, and funding for books, uniforms, and digital learning tools. We believe education is the most powerful lever to break the cycle of poverty and build a brighter future.</p>
+        <a href="students.html">Apply for a Scholarship →</a>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+        <h3>Low-Income Families</h3>
+        <p>Monthly food baskets, emergency cash assistance, and seasonal support (Ramadan iftars, Eid clothing, winter heating). Beyond immediate relief, we connect families with job opportunities and vocational training for long-term stability.</p>
+        <a href="families.html">Learn More →</a>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7z"/></svg></div>
+        <h3>Patients &amp; Special Needs</h3>
+        <p>Full coverage of treatment costs, medications, medical equipment, and wheelchairs. We also fund urgent and life-saving surgeries for patients who cannot afford them, working with trusted hospitals and medical partners.</p>
+        <a href="patients.html">Donate for Treatment →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="how">
+    <h2 class="how-title">How It Works</h2>
+    <div class="how-grid">
+      <div class="how-step">
+        <div class="step-num">1</div>
+        <h4>Choose a Cause</h4>
+        <p>Browse our programs and select the cause that speaks to your heart.</p>
+      </div>
+      <div class="how-step">
+        <div class="step-num">2</div>
+        <h4>Make a Donation</h4>
+        <p>Donate securely online through our certified payment gateway.</p>
+      </div>
+      <div class="how-step">
+        <div class="step-num">3</div>
+        <h4>We Deliver</h4>
+        <p>Your contribution reaches verified beneficiaries within days.</p>
+      </div>
+      <div class="how-step">
+        <div class="step-num">4</div>
+        <h4>Get Updates</h4>
+        <p>Receive transparent reports on the impact of your generosity.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq">
+    <h2 class="faq-title">Frequently Asked Questions</h2>
+
+    <details>
+      <summary>Is my donation tax-deductible?</summary>
+      <p>Yes. Kuwait Charity Association is officially registered and licensed by the Ministry of Social Affairs. All donations are issued with an official receipt that can be used for Zakat and tax purposes.</p>
+    </details>
+
+    <details>
+      <summary>How is my donation used?</summary>
+      <p>100% of your designated donation reaches the intended program. Operational costs are covered separately by board-approved administrative allocations, ensuring maximum impact per dinar donated.</p>
+    </details>
+
+    <details>
+      <summary>Can I sponsor a specific orphan?</summary>
+      <p>Absolutely. Our sponsorship program allows you to sponsor a specific child, receive their photo and background information, and track their academic and personal progress with regular updates.</p>
+    </details>
+
+    <details>
+      <summary>How can I apply for assistance?</summary>
+      <p>You can submit a request through our "Request Assistance" page. Our social workers will review your case confidentially and respond within 7 business days.</p>
+    </details>
+
+    <details>
+      <summary>Can I volunteer with the association?</summary>
+      <p>Yes! We welcome volunteers for field work, campaigns, administrative tasks, and professional services. Contact us at info@fda-kw.org to express your interest.</p>
+    </details>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Legal Pages</h4>
+        <ul>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms &amp; Conditions</a></li>
+          <li><a href="refund.html">Donation Refund Policy</a></li>
+          <li><a href="cookies.html">Cookies Policy</a></li>
+          <li><a href="disclaimer.html">Disclaimer</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact Information</h4>
+        <p><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Phone: +965 123-1800</p>
+        <p><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          info@fda-kw.org</p>
+        <p><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          www.fda-kw.org</p>
+        <p><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Sat - Thu: 8:00 AM - 4:00 PM</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Address</h4>
+        <p><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          State of Kuwait<br>Capital Governorate - Al-Khaldiya<br>Al-Tadamon Association<br>P.O. Box: 1234, Postal Code: 13001</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index-en.html">Home</a></li>
+          <li><a href="donate.html">Make a Donation</a></li>
+          <li><a href="request.html">Request Assistance</a></li>
+          <li><a href="report.html">Report a Case</a></li>
+          <li><a href="about.html">About Us</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      © 2026 Kuwait Charity Association - All Rights Reserved
+    </div>
+  </footer>
+</body>
+</html>

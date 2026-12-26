@@ -151,13 +151,13 @@
 
     <h1 class="site-title" data-ar="الجمعية الخيرية الكويتية" data-en="Kuwait Charity Association">الجمعية الخيرية الكويتية</h1>
 
-    <button class="lang-toggle" id="langBtn">
+    <a class="lang-toggle" href="index-en.html">
       <svg class="globe" viewBox="0 0 24 24">
         <circle cx="12" cy="12" r="10"/><path d="M2 12h20"/>
         <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
       </svg>
-      <span id="langLabel">EN</span>
-    </button>
+      <span>EN</span>
+    </a>
   </header>
 
   <section class="banner">
@@ -310,30 +310,5 @@
     </div>
   </footer>
 
-<script>
-  const btn = document.getElementById('langBtn');
-  const label = document.getElementById('langLabel');
-
-  function applyLang(lang) {
-    const html = document.documentElement;
-    html.lang = lang;
-    html.dir = lang === 'ar' ? 'rtl' : 'ltr';
-    label.textContent = lang === 'ar' ? 'EN' : 'AR';
-    document.querySelectorAll('[data-ar][data-en]').forEach(el => {
-      el.textContent = el.getAttribute('data-' + lang);
-    });
-    try { localStorage.setItem('lang', lang); } catch(e) {}
-  }
-
-  btn.addEventListener('click', () => {
-    const current = document.documentElement.lang === 'ar' ? 'ar' : 'en';
-    applyLang(current === 'ar' ? 'en' : 'ar');
-  });
-
-  try {
-    const saved = localStorage.getItem('lang');
-    if (saved === 'en') applyLang('en');
-  } catch(e) {}
-</script>
 </body>
 </html>
