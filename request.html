@@ -219,8 +219,10 @@
       </div>
     </div>
 
-    <button type="submit" class="submit-btn">إرسال الطلب</button>
+    <button type="submit" class="submit-btn" id="submitBtn">إرسال الطلب</button>
   </form>
+
+  <script src="supabase.js"></script>
 
   <footer class="footer">
     <div class="footer-grid">
@@ -269,27 +271,35 @@
     if (v > 30) v = 30;
     el.value = v;
   }
-  function submitForm(e) {
+  async function submitForm(e) {
     e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.textContent = 'جارٍ الإرسال...';
+
     const data = {
-      id: Date.now(),
-      date: new Date().toLocaleString('ar-KW'),
-      helpType: document.getElementById('helpType').value,
-      helpTypeLabel: document.getElementById('helpType').selectedOptions[0].text,
+      help_type: document.getElementById('helpType').value,
+      help_type_label: document.getElementById('helpType').selectedOptions[0].text,
       residency: document.querySelector('input[name="residency"]:checked').value,
-      fullName: document.getElementById('fullName').value,
-      civilId: document.getElementById('civilId').value,
+      full_name: document.getElementById('fullName').value,
+      civil_id: document.getElementById('civilId').value,
       mobile: document.getElementById('mobile').value,
       address: document.getElementById('address').value,
-      familyCount: document.getElementById('familyCount').value,
+      family_count: parseInt(document.getElementById('familyCount').value),
       status: 'جديد'
     };
-    const list = JSON.parse(localStorage.getItem('requests') || '[]');
-    list.push(data);
-    localStorage.setItem('requests', JSON.stringify(list));
-    alert('تم إرسال طلبك بنجاح ✓\nسيتم التواصل معك خلال 7 أيام عمل.');
-    e.target.reset();
-    document.getElementById('familyCount').value = 1;
+
+    try {
+      await sbInsertRequest(data);
+      alert('تم إرسال طلبك بنجاح ✓\nسيتم التواصل معك خلال 7 أيام عمل.');
+      e.target.reset();
+      document.getElementById('familyCount').value = 1;
+    } catch (err) {
+      alert('حدث خطأ أثناء الإرسال:\n' + err.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'إرسال الطلب';
+    }
   }
 </script>
 </body>

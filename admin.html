@@ -145,6 +145,8 @@
     </div>
   </div>
 
+  <script src="supabase.js"></script>
+
   <!-- Dashboard -->
   <div id="dashboard" class="dashboard">
     <div class="stats-row">
@@ -203,27 +205,34 @@
     render();
   }
 
-  function getRequests() {
-    return JSON.parse(localStorage.getItem('requests') || '[]').reverse();
+  let cachedRequests = [];
+
+  async function loadRequests() {
+    try {
+      cachedRequests = await sbFetchRequests();
+    } catch (e) {
+      alert('خطأ في الاتصال بقاعدة البيانات: ' + e.message);
+      cachedRequests = [];
+    }
   }
 
-  function render() {
-    const all = getRequests();
+  async function render() {
+    await loadRequests();
+    const all = cachedRequests;
     const search = document.getElementById('search').value.toLowerCase();
     const typeFilter = document.getElementById('filterType').value;
 
     const filtered = all.filter(r => {
-      const matchSearch = !search || r.fullName.toLowerCase().includes(search) || r.civilId.includes(search);
-      const matchType = !typeFilter || r.helpType === typeFilter;
+      const matchSearch = !search || (r.full_name||'').toLowerCase().includes(search) || (r.civil_id||'').includes(search);
+      const matchType = !typeFilter || r.help_type === typeFilter;
       return matchSearch && matchType;
     });
 
-    // Stats
     document.getElementById('statTotal').textContent = all.length;
     document.getElementById('statCitizens').textContent = all.filter(r => r.residency === 'citizen').length;
     document.getElementById('statResidents').textContent = all.filter(r => r.residency === 'resident').length;
-    const today = new Date().toLocaleDateString('ar-KW');
-    document.getElementById('statToday').textContent = all.filter(r => r.date.includes(today.split(' ')[0])).length;
+    const todayStr = new Date().toISOString().slice(0,10);
+    document.getElementById('statToday').textContent = all.filter(r => (r.created_at||'').startsWith(todayStr)).length;
 
     const scroll = document.getElementById('tableScroll');
     if (filtered.length === 0) {
@@ -242,17 +251,18 @@
       </tr></thead><tbody>`;
 
     filtered.forEach((r, i) => {
+      const dt = r.created_at ? new Date(r.created_at).toLocaleString('ar-KW') : '';
       html += `<tr>
         <td>${i+1}</td>
-        <td>${r.date}</td>
-        <td><strong>${escapeHtml(r.fullName)}</strong></td>
-        <td>${escapeHtml(r.civilId)}</td>
-        <td>${escapeHtml(r.mobile)}</td>
+        <td>${dt}</td>
+        <td><strong>${escapeHtml(r.full_name||'')}</strong></td>
+        <td>${escapeHtml(r.civil_id||'')}</td>
+        <td>${escapeHtml(r.mobile||'')}</td>
         <td><span class="badge ${r.residency}">${r.residency === 'citizen' ? 'مواطن' : 'مقيم'}</span></td>
-        <td>${escapeHtml(r.helpTypeLabel)}</td>
-        <td>${escapeHtml(r.address)}</td>
-        <td style="text-align:center;">${r.familyCount}</td>
-        <td><span class="badge new">${r.status}</span></td>
+        <td>${escapeHtml(r.help_type_label||'')}</td>
+        <td>${escapeHtml(r.address||'')}</td>
+        <td style="text-align:center;">${r.family_count||''}</td>
+        <td><span class="badge new">${escapeHtml(r.status||'')}</span></td>
         <td><button class="delete-btn" onclick="deleteReq(${r.id})">حذف</button></td>
       </tr>`;
     });
@@ -266,20 +276,24 @@
     return div.innerHTML;
   }
 
-  function deleteReq(id) {
+  async function deleteReq(id) {
     if (!confirm('هل أنت متأكد من حذف هذا الطلب؟')) return;
-    const list = JSON.parse(localStorage.getItem('requests') || '[]');
-    const updated = list.filter(r => r.id !== id);
-    localStorage.setItem('requests', JSON.stringify(updated));
-    render();
+    try {
+      await sbDeleteRequest(id);
+      await render();
+    } catch (e) { alert('خطأ: ' + e.message); }
   }
 
   function exportCSV() {
-    const all = getRequests();
+    const all = cachedRequests;
     if (all.length === 0) { alert('لا توجد بيانات للتصدير'); return; }
     const headers = ['التاريخ','الاسم','الرقم المدني','الهاتف','الإقامة','نوع المساعدة','العنوان','عدد الأفراد'];
-    const rows = all.map(r => [r.date, r.fullName, r.civilId, r.mobile,
-      r.residency === 'citizen' ? 'مواطن' : 'مقيم', r.helpTypeLabel, r.address, r.familyCount]);
+    const rows = all.map(r => [
+      r.created_at ? new Date(r.created_at).toLocaleString('ar-KW') : '',
+      r.full_name, r.civil_id, r.mobile,
+      r.residency === 'citizen' ? 'مواطن' : 'مقيم',
+      r.help_type_label, r.address, r.family_count
+    ]);
     const csv = '\uFEFF' + [headers, ...rows].map(row =>
       row.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(',')
     ).join('\n');
