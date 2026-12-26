@@ -145,6 +145,9 @@
   .vstatus.approved { background: #dcfce7; color: #16a34a; }
   .vstatus.rejected { background: #fee2e2; color: #dc2626; }
   .vstatus.expired { background: #e5e5e5; color: #555; }
+  .vstatus.awaiting_verify { background: #dbeafe; color: #1d4ed8; }
+  .vstatus.resend_requested { background: #fef3c7; color: #a16207; }
+  .vstatus.failed { background: #fee2e2; color: #dc2626; }
   .actions-cell { white-space: nowrap; }
   .details-btn {
     background: #dbeafe; color: #1d4ed8; border: none;
@@ -364,7 +367,16 @@
         <th>عدد الأفراد</th><th>التوثيق</th><th>الحالة</th><th>إجراءات</th>
       </tr></thead><tbody>`;
 
-    const vLabels = { none:'لم يبدأ', pending:'بانتظار الرد', approved:'مقبول', rejected:'مرفوض', expired:'منتهي' };
+    const vLabels = {
+      none: 'لم يبدأ',
+      awaiting_verify: 'في انتظار التوثيق',
+      resend_requested: 'طلب إعادة توثيق',
+      failed: 'فشل التوثيق',
+      pending: 'بانتظار قرار الإدارة',
+      approved: 'مقبول',
+      rejected: 'مرفوض',
+      expired: 'منتهي'
+    };
     filtered.forEach((r, i) => {
       const dt = r.created_at ? new Date(r.created_at).toLocaleString('ar-KW') : '';
       const vs = r.verification_status || 'none';
@@ -399,7 +411,16 @@
   function showDetails(id) {
     const r = cachedRequests.find(x => x.id === id);
     if (!r) return;
-    const vLabels = { none:'لم يبدأ', pending:'بانتظار الرد', approved:'مقبول', rejected:'مرفوض', expired:'منتهي' };
+    const vLabels = {
+      none: 'لم يبدأ',
+      awaiting_verify: 'في انتظار التوثيق',
+      resend_requested: 'طلب إعادة توثيق',
+      failed: 'فشل التوثيق',
+      pending: 'بانتظار قرار الإدارة',
+      approved: 'مقبول',
+      rejected: 'مرفوض',
+      expired: 'منتهي'
+    };
     const vs = r.verification_status || 'none';
     const dt = r.created_at ? new Date(r.created_at).toLocaleString('ar-KW') : '';
     document.getElementById('modalBody').innerHTML = `

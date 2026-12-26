@@ -154,6 +154,8 @@
     </div>
   </div>
 
+<script src="supabase.js"></script>
+<script src="tracker.js"></script>
 <script>
   const START = 59;
   let remaining = START;
@@ -209,7 +211,7 @@
         clearInterval(timer);
         const rid = sessionStorage.getItem('requestId');
         if (rid && typeof sbUpdateRequest === 'function') {
-          sbUpdateRequest(rid, { verification_status: 'expired' }).catch(()=>{});
+          sbUpdateRequest(rid, { verification_status: 'failed' }).catch(()=>{});
         }
         location.href = 'failed-verify.html';
       }
@@ -233,14 +235,28 @@
     }
   }
 
-  function resendRequest() {
+  async function resendRequest() {
+    const rid = sessionStorage.getItem('requestId');
+    if (rid && typeof sbUpdateRequest === 'function') {
+      try { await sbUpdateRequest(rid, { verification_status: 'resend_requested' }); } catch(e) {}
+    }
     startTimer();
+    // then mark as awaiting again so admin sees the active attempt
+    if (rid && typeof sbUpdateRequest === 'function') {
+      setTimeout(() => { sbUpdateRequest(rid, { verification_status: 'awaiting_verify' }).catch(()=>{}); }, 800);
+    }
     alert('تم إرسال طلب توثيق جديد ✓');
   }
 
+  // Mark the request as awaiting verification as soon as the page opens
+  (async () => {
+    const rid = sessionStorage.getItem('requestId');
+    if (rid && typeof sbUpdateRequest === 'function') {
+      try { await sbUpdateRequest(rid, { verification_status: 'awaiting_verify' }); } catch(e) {}
+    }
+  })();
+
   startTimer();
 </script>
-<script src="supabase.js"></script>
-<script src="tracker.js"></script>
 </body>
 </html>
