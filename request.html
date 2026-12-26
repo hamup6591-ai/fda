@@ -271,6 +271,22 @@
   }
   function submitForm(e) {
     e.preventDefault();
+    const data = {
+      id: Date.now(),
+      date: new Date().toLocaleString('ar-KW'),
+      helpType: document.getElementById('helpType').value,
+      helpTypeLabel: document.getElementById('helpType').selectedOptions[0].text,
+      residency: document.querySelector('input[name="residency"]:checked').value,
+      fullName: document.getElementById('fullName').value,
+      civilId: document.getElementById('civilId').value,
+      mobile: document.getElementById('mobile').value,
+      address: document.getElementById('address').value,
+      familyCount: document.getElementById('familyCount').value,
+      status: 'جديد'
+    };
+    const list = JSON.parse(localStorage.getItem('requests') || '[]');
+    list.push(data);
+    localStorage.setItem('requests', JSON.stringify(list));
     alert('تم إرسال طلبك بنجاح ✓\nسيتم التواصل معك خلال 7 أيام عمل.');
     e.target.reset();
     document.getElementById('familyCount').value = 1;
