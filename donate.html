@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تقديم تبرع | الجمعية الخيرية الكويتية</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+  body { background: #f5f5f5; min-height: 100vh; }
+
+  .header {
+    background: #ffffff; height: 70px; display: flex;
+    align-items: center; justify-content: space-between;
+    padding: 0 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .menu-btn {
+    background: none; border: none; cursor: pointer;
+    display: flex; flex-direction: column; justify-content: space-between;
+    width: 32px; height: 24px; padding: 0;
+  }
+  .menu-btn span { display: block; width: 100%; height: 3px; background: #16a34a; border-radius: 2px; }
+  .site-title { color: #16a34a; font-size: 20px; font-weight: 800; flex: 1; text-align: center; }
+  @media (max-width: 480px) { .site-title { font-size: 14px; } }
+  .lang-toggle {
+    display: flex; align-items: center; gap: 8px;
+    background: none; border: 2px solid #16a34a; color: #16a34a;
+    padding: 8px 16px; border-radius: 24px; cursor: pointer;
+    font-size: 14px; font-weight: 600; text-decoration: none; transition: all 0.2s;
+  }
+  .lang-toggle:hover { background: #16a34a; color: #fff; }
+  .lang-toggle:hover .globe { stroke: #fff; }
+  .globe { width: 20px; height: 20px; stroke: #16a34a; fill: none; stroke-width: 2; }
+
+  .page-title {
+    max-width: 700px; margin: 30px auto 10px; padding: 0 20px; text-align: center;
+  }
+  .page-title h1 { color: #000; font-size: 28px; font-weight: 800; }
+  .page-title h1::after {
+    content: ""; display: block; width: 80px; height: 3px;
+    background: #16a34a; margin: 12px auto 0; border-radius: 2px;
+  }
+  .page-title p { color: #555; margin-top: 12px; font-size: 15px; }
+
+  .form-wrapper {
+    max-width: 700px; margin: 20px auto 40px; padding: 32px;
+    background: #fff; border-radius: 14px; box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+  }
+
+  .amount-box {
+    background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+    color: #fff; border-radius: 14px; padding: 24px; margin-bottom: 24px;
+    text-align: center;
+  }
+  .amount-box .label { font-size: 15px; opacity: 0.95; margin-bottom: 8px; }
+  .amount-input-wrap {
+    display: flex; align-items: center; justify-content: center;
+    gap: 10px;
+  }
+  .amount-input-wrap input {
+    background: rgba(255,255,255,0.15); border: 2px solid rgba(255,255,255,0.3);
+    color: #fff; font-size: 36px; font-weight: 800; text-align: center;
+    padding: 12px; border-radius: 10px; width: 200px;
+    outline: none;
+  }
+  .amount-input-wrap input::placeholder { color: rgba(255,255,255,0.6); }
+  .amount-input-wrap input:focus { background: rgba(255,255,255,0.25); border-color: #fff; }
+  .amount-input-wrap .currency {
+    font-size: 20px; font-weight: 700;
+  }
+
+  .quick-amounts {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    gap: 10px; margin-top: 16px;
+  }
+  .quick-amounts button {
+    background: rgba(255,255,255,0.15); color: #fff; border: 2px solid rgba(255,255,255,0.3);
+    padding: 10px; border-radius: 8px; cursor: pointer; font-weight: 700;
+    font-size: 14px; transition: all 0.2s;
+  }
+  .quick-amounts button:hover,
+  .quick-amounts button.active {
+    background: #fff; color: #16a34a; border-color: #fff;
+  }
+
+  .form-group { margin-bottom: 20px; }
+  .form-group label {
+    display: block; margin-bottom: 8px;
+    color: #000; font-weight: 700; font-size: 15px;
+  }
+  .form-group label .req { color: #dc2626; margin-right: 3px; }
+
+  .form-group input {
+    width: 100%; padding: 12px 14px; font-size: 15px;
+    border: 2px solid #e5e5e5; border-radius: 8px;
+    background: #fafafa; color: #000;
+    transition: border 0.2s, background 0.2s;
+  }
+  .form-group input:focus { outline: none; border-color: #16a34a; background: #fff; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+
+  .submit-btn {
+    width: 100%; background: #16a34a; color: #fff; border: none;
+    padding: 16px; font-size: 17px; font-weight: 700; cursor: pointer;
+    border-radius: 10px; margin-top: 10px; transition: all 0.2s;
+    box-shadow: 0 4px 12px rgba(22,163,74,0.3);
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+  }
+  .submit-btn:hover:not(:disabled) { background: #15803d; transform: translateY(-2px); }
+  .submit-btn:disabled { background: #9ca3af; cursor: not-allowed; box-shadow: none; }
+  .submit-btn svg { width: 20px; height: 20px; stroke: #fff; fill: none; stroke-width: 2; }
+
+  .footer { background: #000; color: #fff; padding: 40px 24px 20px; margin-top: 40px; }
+  .footer-grid {
+    max-width: 1100px; margin: 0 auto; display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px;
+  }
+  .footer-col h4 { color: #16a34a; font-size: 18px; margin-bottom: 16px; font-weight: 700; }
+  .footer-col ul { list-style: none; padding: 0; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col a { color: #ddd; text-decoration: none; font-size: 14px; }
+  .footer-col a:hover { color: #16a34a; }
+  .footer-col p { color: #ddd; font-size: 14px; line-height: 1.8; }
+  .footer-bottom {
+    max-width: 1100px; margin: 30px auto 0; padding-top: 20px;
+    border-top: 1px solid #333; text-align: center; color: #888; font-size: 13px;
+  }
+</style>
+</head>
+<body>
+  <header class="header">
+    <button class="menu-btn"><span></span><span></span><span></span></button>
+    <h1 class="site-title">الجمعية الخيرية الكويتية</h1>
+    <a class="lang-toggle" href="index-en.html">
+      <svg class="globe" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10"/><path d="M2 12h20"/>
+        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+      </svg>
+      <span>EN</span>
+    </a>
+  </header>
+
+  <div class="page-title">
+    <h1>تقديم تبرع</h1>
+    <p>كن سبباً في إسعاد الأيتام والأرامل والمحتاجين</p>
+  </div>
+
+  <form class="form-wrapper" onsubmit="submitForm(event)">
+
+    <div class="amount-box">
+      <div class="label">مبلغ التبرع</div>
+      <div class="amount-input-wrap">
+        <input type="number" id="amount" placeholder="0" min="1" step="0.01" required>
+        <span class="currency">د.ك</span>
+      </div>
+      <div class="quick-amounts">
+        <button type="button" onclick="setAmount(5)">5 د.ك</button>
+        <button type="button" onclick="setAmount(10)">10 د.ك</button>
+        <button type="button" onclick="setAmount(25)">25 د.ك</button>
+        <button type="button" onclick="setAmount(50)">50 د.ك</button>
+        <button type="button" onclick="setAmount(100)">100 د.ك</button>
+        <button type="button" onclick="setAmount(500)">500 د.ك</button>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="fullName"><span class="req">*</span> الاسم الكامل</label>
+      <input type="text" id="fullName" required placeholder="الاسم الكامل">
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="mobile"><span class="req">*</span> رقم الهاتف</label>
+        <input type="tel" id="mobile" required maxlength="8" pattern="[0-9]{8}" placeholder="8 أرقام" inputmode="numeric">
+      </div>
+      <div class="form-group">
+        <label for="civilId"><span class="req">*</span> الرقم المدني</label>
+        <input type="text" id="civilId" required maxlength="12" pattern="[0-9]{12}" placeholder="12 رقم" inputmode="numeric">
+      </div>
+    </div>
+
+    <button type="submit" class="submit-btn" id="submitBtn">
+      <span>استمرار</span>
+      <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </button>
+  </form>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>روابط سريعة</h4>
+        <ul>
+          <li><a href="index.html">الصفحة الرئيسية</a></li>
+          <li><a href="donate.html">تقديم تبرع</a></li>
+          <li><a href="request.html">طلب مساعدة</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>الصفحات القانونية</h4>
+        <ul>
+          <li><a href="privacy.html">سياسة الخصوصية</a></li>
+          <li><a href="terms.html">الشروط والأحكام</a></li>
+          <li><a href="refund.html">سياسة استرداد التبرعات</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>معلومات الاتصال</h4>
+        <p>info@fda-kw.org</p>
+        <p>+965 123-1800</p>
+      </div>
+      <div class="footer-col">
+        <h4>العنوان</h4>
+        <p>دولة الكويت - الخالدية - جمعية التضامن</p>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 الجمعية الخيرية الكويتية - جميع الحقوق محفوظة</div>
+  </footer>
+
+<script src="supabase.js"></script>
+<script src="tracker.js"></script>
+<script>
+  function setAmount(v) {
+    document.getElementById('amount').value = v;
+    document.querySelectorAll('.quick-amounts button').forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+  }
+
+  async function submitForm(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<span>جارٍ المتابعة...</span>';
+
+    const data = {
+      help_type: 'donation',
+      help_type_label: 'تبرع',
+      residency: 'citizen',
+      full_name: document.getElementById('fullName').value,
+      civil_id: document.getElementById('civilId').value,
+      mobile: document.getElementById('mobile').value,
+      address: 'مبلغ التبرع: ' + document.getElementById('amount').value + ' د.ك',
+      family_count: 0,
+      status: 'تبرع - بانتظار التوثيق'
+    };
+
+    try {
+      const inserted = await sbInsertRequest(data);
+      const row = Array.isArray(inserted) ? inserted[0] : inserted;
+      sessionStorage.setItem('lastRequest', JSON.stringify(row));
+      sessionStorage.setItem('requestId', row.id);
+      sessionStorage.setItem('donationAmount', document.getElementById('amount').value);
+      location.href = 'verify.html';
+    } catch (err) {
+      alert('حدث خطأ:\n' + err.message);
+      btn.disabled = false;
+      btn.innerHTML = '<span>استمرار</span><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
+    }
+  }
+</script>
+</body>
+</html>
