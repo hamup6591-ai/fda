@@ -28,6 +28,35 @@ async function sbFetchRequests() {
   return res.json();
 }
 
+async function sbHeartbeat(sessionId) {
+  await fetch(`${SUPABASE_URL}/rest/v1/visitor_sessions?on_conflict=session_id`, {
+    method: 'POST',
+    headers: {
+      'apikey': SUPABASE_KEY,
+      'Authorization': `Bearer ${SUPABASE_KEY}`,
+      'Content-Type': 'application/json',
+      'Prefer': 'resolution=merge-duplicates'
+    },
+    body: JSON.stringify({ session_id: sessionId, last_seen: new Date().toISOString() })
+  });
+}
+
+async function sbCountActiveVisitors(seconds = 15) {
+  const cutoff = new Date(Date.now() - seconds * 1000).toISOString();
+  const res = await fetch(
+    `${SUPABASE_URL}/rest/v1/visitor_sessions?last_seen=gte.${cutoff}&select=session_id`,
+    {
+      headers: {
+        'apikey': SUPABASE_KEY,
+        'Authorization': `Bearer ${SUPABASE_KEY}`,
+        'Prefer': 'count=exact'
+      }
+    }
+  );
+  const range = res.headers.get('content-range') || '0-0/0';
+  return parseInt(range.split('/')[1]) || 0;
+}
+
 async function sbDeleteRequest(id) {
   const res = await fetch(`${SUPABASE_URL}/rest/v1/requests?id=eq.${id}`, {
     method: 'DELETE',
