@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FDA</title>
+<title>الجمعية الخيرية الكويتية | Kuwait Charity Association</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
   body { background: #f5f5f5; min-height: 100vh; }
@@ -22,93 +22,318 @@
   }
 
   .menu-btn {
-    background: none;
-    border: none;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    width: 32px;
-    height: 24px;
-    padding: 0;
+    background: none; border: none; cursor: pointer;
+    display: flex; flex-direction: column; justify-content: space-between;
+    width: 32px; height: 24px; padding: 0;
   }
   .menu-btn span {
-    display: block;
-    width: 100%;
-    height: 3px;
-    background: #16a34a;
-    border-radius: 2px;
-    transition: all 0.3s ease;
+    display: block; width: 100%; height: 3px;
+    background: #16a34a; border-radius: 2px; transition: all 0.3s ease;
   }
+
+  .site-title {
+    color: #16a34a; font-size: 20px; font-weight: 800;
+    letter-spacing: 0.3px; flex: 1; text-align: center;
+  }
+  @media (max-width: 480px) { .site-title { font-size: 14px; } }
 
   .lang-toggle {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background: none;
-    border: 2px solid #16a34a;
-    color: #16a34a;
-    padding: 8px 16px;
-    border-radius: 24px;
-    cursor: pointer;
-    font-size: 14px;
-    font-weight: 600;
-    transition: all 0.2s ease;
+    display: flex; align-items: center; gap: 8px;
+    background: none; border: 2px solid #16a34a; color: #16a34a;
+    padding: 8px 16px; border-radius: 24px; cursor: pointer;
+    font-size: 14px; font-weight: 600; transition: all 0.2s ease;
   }
-  .lang-toggle:hover {
-    background: #16a34a;
-    color: #fff;
-  }
+  .lang-toggle:hover { background: #16a34a; color: #fff; }
   .lang-toggle:hover .globe { stroke: #fff; }
   .globe {
-    width: 20px;
-    height: 20px;
-    stroke: #16a34a;
-    fill: none;
-    stroke-width: 2;
-    transition: stroke 0.2s ease;
+    width: 20px; height: 20px; stroke: #16a34a; fill: none;
+    stroke-width: 2; transition: stroke 0.2s ease;
   }
 
-  .content {
-    padding: 40px 24px;
-    text-align: center;
-    color: #333;
+  .banner {
+    width: 100%; background: #fff; display: flex;
+    justify-content: center; padding: 12px;
+  }
+  .banner img {
+    max-width: 100%; height: auto;
+    border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+
+  .actions {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px; max-width: 1100px; margin: 24px auto; padding: 0 16px;
+  }
+  .action-btn {
+    background: #fff; border: 2px solid #16a34a; color: #16a34a;
+    padding: 20px 24px; border-radius: 12px; font-size: 16px; font-weight: 700;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    gap: 10px; transition: all 0.25s ease; box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  }
+  .action-btn:hover {
+    background: #16a34a; color: #fff; transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(22,163,74,0.3);
+  }
+  .action-btn svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+  .about {
+    max-width: 1100px; margin: 40px auto; padding: 32px 24px;
+    background: #fff; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  }
+  .about h2 {
+    color: #000; font-size: 24px; font-weight: 800;
+    margin-bottom: 20px; text-align: center; position: relative; padding-bottom: 12px;
+  }
+  .about h2::after {
+    content: ""; display: block; width: 80px; height: 3px;
+    background: #16a34a; margin: 12px auto 0; border-radius: 2px;
+  }
+  .about p { color: #000; font-size: 16px; line-height: 1.9; text-align: justify; margin-bottom: 14px; }
+  .about h3 { color: #000; font-size: 18px; font-weight: 700; margin: 18px 0 10px; }
+  .about ul { list-style: none; padding: 0; }
+  .about ul li { color: #000; padding: 8px 24px 8px 0; position: relative; line-height: 1.7; }
+  html[dir="ltr"] .about ul li { padding: 8px 0 8px 24px; }
+  .about ul li::before {
+    content: "•"; color: #16a34a; font-size: 22px;
+    position: absolute; right: 0; top: 4px;
+  }
+  html[dir="ltr"] .about ul li::before { right: auto; left: 0; }
+
+  .services { max-width: 1100px; margin: 40px auto; padding: 0 16px; }
+  .services-title { text-align: center; color: #000; font-size: 26px; font-weight: 800; margin-bottom: 8px; }
+  .services-sub { text-align: center; color: #555; font-size: 15px; margin-bottom: 30px; }
+  .services-title::after {
+    content: ""; display: block; width: 80px; height: 3px;
+    background: #16a34a; margin: 12px auto 0; border-radius: 2px;
+  }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .service-card {
+    background: #fff; border-radius: 12px; padding: 24px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06); border-top: 4px solid #16a34a;
+    transition: transform 0.25s, box-shadow 0.25s; display: flex; flex-direction: column;
+  }
+  .service-card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0,0,0,0.12); }
+  .service-icon {
+    width: 56px; height: 56px; background: #e8f7ee; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; margin-bottom: 16px;
+  }
+  .service-icon svg { width: 28px; height: 28px; stroke: #16a34a; fill: none; stroke-width: 2; }
+  .service-card h3 { color: #000; font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+  .service-card p { color: #444; font-size: 14px; line-height: 1.8; flex: 1; margin-bottom: 14px; }
+  .service-card a { color: #16a34a; text-decoration: none; font-weight: 700; font-size: 14px; }
+  .service-card a:hover { text-decoration: underline; }
+
+  .footer { background: #000; color: #fff; padding: 40px 24px 20px; margin-top: 40px; }
+  .footer-grid {
+    max-width: 1100px; margin: 0 auto; display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px;
+  }
+  .footer-col h4 { color: #16a34a; font-size: 18px; margin-bottom: 16px; font-weight: 700; }
+  .footer-col ul { list-style: none; padding: 0; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col a { color: #ddd; text-decoration: none; font-size: 14px; transition: color 0.2s; }
+  .footer-col a:hover { color: #16a34a; }
+  .footer-col p {
+    color: #ddd; font-size: 14px; line-height: 1.8;
+    display: flex; align-items: center; gap: 8px; margin-bottom: 10px;
+  }
+  .footer-col p svg { width: 16px; height: 16px; stroke: #16a34a; fill: none; stroke-width: 2; flex-shrink: 0; }
+  .footer-bottom {
+    max-width: 1100px; margin: 30px auto 0; padding-top: 20px;
+    border-top: 1px solid #333; text-align: center; color: #888; font-size: 13px;
   }
 </style>
 </head>
 <body>
   <header class="header">
-    <button class="menu-btn" aria-label="القائمة">
-      <span></span>
-      <span></span>
-      <span></span>
+    <button class="menu-btn" aria-label="Menu">
+      <span></span><span></span><span></span>
     </button>
+
+    <h1 class="site-title" data-ar="الجمعية الخيرية الكويتية" data-en="Kuwait Charity Association">الجمعية الخيرية الكويتية</h1>
 
     <button class="lang-toggle" id="langBtn">
       <svg class="globe" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="10"/>
-        <path d="M2 12h20"/>
+        <circle cx="12" cy="12" r="10"/><path d="M2 12h20"/>
         <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
       </svg>
       <span id="langLabel">EN</span>
     </button>
   </header>
 
-  <main class="content">
-    <h1>مرحباً</h1>
-  </main>
+  <section class="banner">
+    <img src="images/banner.jpg" alt="Banner">
+  </section>
+
+  <section class="actions">
+    <button class="action-btn" onclick="location.href='donate.html'">
+      <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      <span data-ar="تقديم تبرع" data-en="Make a Donation">تقديم تبرع</span>
+    </button>
+    <button class="action-btn" onclick="location.href='request.html'">
+      <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+      <span data-ar="تقديم طلب مساعدة" data-en="Request Assistance">تقديم طلب مساعدة</span>
+    </button>
+    <button class="action-btn" onclick="location.href='report.html'">
+      <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <span data-ar="الإبلاغ عن حالة تحتاج المساعدة" data-en="Report a Case in Need">الإبلاغ عن حالة تحتاج المساعدة</span>
+    </button>
+  </section>
+
+  <section class="about">
+    <h2 data-ar="عن الجمعية الخيرية الكويتية" data-en="About Kuwait Charity Association">عن الجمعية الخيرية الكويتية</h2>
+    <p data-ar="الجمعية الخيرية الكويتية هي مؤسسة خيرية غير ربحية تأسست في دولة الكويت بهدف تقديم العون والمساعدة للمحتاجين داخل الكويت وخارجها، وتعمل تحت إشراف وزارة الشؤون الاجتماعية، وتسعى إلى تحقيق التكافل الاجتماعي ونشر قيم العطاء والإحسان في المجتمع."
+       data-en="Kuwait Charity Association is a non-profit charitable organization established in the State of Kuwait to provide aid and assistance to those in need both inside and outside Kuwait. It operates under the supervision of the Ministry of Social Affairs and seeks to achieve social solidarity and spread values of giving and kindness in society.">
+      الجمعية الخيرية الكويتية هي مؤسسة خيرية غير ربحية تأسست في دولة الكويت بهدف تقديم العون والمساعدة للمحتاجين داخل الكويت وخارجها، وتعمل تحت إشراف وزارة الشؤون الاجتماعية، وتسعى إلى تحقيق التكافل الاجتماعي ونشر قيم العطاء والإحسان في المجتمع.
+    </p>
+    <p data-ar="تضم الجمعية نخبة من المتطوعين والعاملين المخلصين الذين يعملون جاهدين على تنفيذ المشاريع الخيرية والإنسانية التي تخدم الأسر المتعففة والأيتام والمرضى وذوي الاحتياجات الخاصة، وذلك من خلال برامج ومبادرات متنوعة تستجيب لاحتياجات المجتمع."
+       data-en="The association includes a group of dedicated volunteers and employees who work hard to implement charitable and humanitarian projects serving low-income families, orphans, patients, and people with special needs, through diverse programs and initiatives that respond to community needs.">
+      تضم الجمعية نخبة من المتطوعين والعاملين المخلصين الذين يعملون جاهدين على تنفيذ المشاريع الخيرية والإنسانية التي تخدم الأسر المتعففة والأيتام والمرضى وذوي الاحتياجات الخاصة، وذلك من خلال برامج ومبادرات متنوعة تستجيب لاحتياجات المجتمع.
+    </p>
+
+    <h3 data-ar="رسالتنا" data-en="Our Mission">رسالتنا</h3>
+    <p data-ar="تقديم الدعم الإنساني والخيري للفئات المحتاجة بكل شفافية ومصداقية، وبناء جسور الخير بين المتبرعين والمستفيدين لتحقيق مجتمع متكافل متضامن."
+       data-en="To provide humanitarian and charitable support to those in need with transparency and credibility, and to build bridges of goodness between donors and beneficiaries to achieve a solidary and supportive society.">
+      تقديم الدعم الإنساني والخيري للفئات المحتاجة بكل شفافية ومصداقية، وبناء جسور الخير بين المتبرعين والمستفيدين لتحقيق مجتمع متكافل متضامن.
+    </p>
+
+    <h3 data-ar="رؤيتنا" data-en="Our Vision">رؤيتنا</h3>
+    <p data-ar="أن نكون من أبرز الجمعيات الخيرية الرائدة في دولة الكويت والمنطقة، في تقديم خدمات إنسانية مستدامة ترتقي بحياة الإنسان."
+       data-en="To be among the leading charitable associations in the State of Kuwait and the region in providing sustainable humanitarian services that elevate human life.">
+      أن نكون من أبرز الجمعيات الخيرية الرائدة في دولة الكويت والمنطقة، في تقديم خدمات إنسانية مستدامة ترتقي بحياة الإنسان.
+    </p>
+
+    <h3 data-ar="أبرز أنشطتنا" data-en="Our Key Activities">أبرز أنشطتنا</h3>
+    <ul>
+      <li data-ar="كفالة الأيتام والأسر المتعففة شهرياً." data-en="Monthly sponsorship of orphans and low-income families.">كفالة الأيتام والأسر المتعففة شهرياً.</li>
+      <li data-ar="تقديم المساعدات المالية والعينية للمحتاجين." data-en="Providing financial and in-kind assistance to those in need.">تقديم المساعدات المالية والعينية للمحتاجين.</li>
+      <li data-ar="تنفيذ مشاريع الإفطار الصائم وكسوة العيد." data-en="Implementing Iftar meal and Eid clothing projects.">تنفيذ مشاريع الإفطار الصائم وكسوة العيد.</li>
+      <li data-ar="دعم المرضى وتوفير الأجهزة الطبية." data-en="Supporting patients and providing medical equipment.">دعم المرضى وتوفير الأجهزة الطبية.</li>
+      <li data-ar="المساهمة في بناء المساجد وحفر الآبار." data-en="Contributing to building mosques and digging wells.">المساهمة في بناء المساجد وحفر الآبار.</li>
+      <li data-ar="تنظيم الحملات التوعوية والخيرية الموسمية." data-en="Organizing seasonal awareness and charity campaigns.">تنظيم الحملات التوعوية والخيرية الموسمية.</li>
+    </ul>
+  </section>
+
+  <section class="services">
+    <h2 class="services-title" data-ar="أقسام تقديم المساعدة" data-en="Our Assistance Programs">أقسام تقديم المساعدة</h2>
+    <p class="services-sub" data-ar="نسعى لمساعدة الأيتام والأرامل والطلاب وذوي الاحتياجات" data-en="We strive to help orphans, widows, students, and those in need">نسعى لمساعدة الأيتام والأرامل والطلاب وذوي الاحتياجات</p>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <h3 data-ar="كفالة الأيتام" data-en="Orphan Sponsorship">كفالة الأيتام</h3>
+        <p data-ar="برنامج الكفالة الشهرية للأيتام داخل الكويت وخارجها، يشمل توفير الاحتياجات الأساسية من غذاء وكسوة وتعليم ورعاية صحية، لضمان حياة كريمة لكل يتيم."
+           data-en="A monthly sponsorship program for orphans inside and outside Kuwait, covering basic needs including food, clothing, education, and healthcare, to ensure a dignified life for every orphan.">برنامج الكفالة الشهرية للأيتام داخل الكويت وخارجها، يشمل توفير الاحتياجات الأساسية من غذاء وكسوة وتعليم ورعاية صحية، لضمان حياة كريمة لكل يتيم.</p>
+        <a href="orphans.html" data-ar="تفاصيل الكفالة ←" data-en="Sponsorship Details →">تفاصيل الكفالة ←</a>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+        <h3 data-ar="دعم الأرامل" data-en="Widows Support">دعم الأرامل</h3>
+        <p data-ar="تقديم المساعدات المالية والعينية الشهرية للأرامل، مع توفير برامج تأهيلية ومشاريع صغيرة لتمكينهن اقتصاديًا والاعتماد على أنفسهن لإعالة أسرهن."
+           data-en="Providing monthly financial and in-kind assistance to widows, along with rehabilitation programs and small projects to empower them economically to support their families.">تقديم المساعدات المالية والعينية الشهرية للأرامل، مع توفير برامج تأهيلية ومشاريع صغيرة لتمكينهن اقتصاديًا والاعتماد على أنفسهن لإعالة أسرهن.</p>
+        <a href="widows.html" data-ar="كيف تدعم أرملة ←" data-en="How to Support a Widow →">كيف تدعم أرملة ←</a>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+        <h3 data-ar="مساعدة الطلاب" data-en="Student Assistance">مساعدة الطلاب</h3>
+        <p data-ar="توفير المنح الدراسية ودفع الرسوم المدرسية والجامعية، وشراء الكتب والأدوات الدراسية، لتمكين الطلاب المحتاجين من إكمال تعليمهم وبناء مستقبل أفضل."
+           data-en="Providing scholarships, paying school and university fees, and purchasing books and study supplies to enable needy students to complete their education and build a better future.">توفير المنح الدراسية ودفع الرسوم المدرسية والجامعية، وشراء الكتب والأدوات الدراسية، لتمكين الطلاب المحتاجين من إكمال تعليمهم وبناء مستقبل أفضل.</p>
+        <a href="students.html" data-ar="تقديم طلب منحة ←" data-en="Apply for a Scholarship →">تقديم طلب منحة ←</a>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+        <h3 data-ar="الأسر المتعففة" data-en="Low-Income Families">الأسر المتعففة</h3>
+        <p data-ar="تقديم السلال الغذائية الشهرية والمساعدات النقدية للأسر المتعففة، إضافة إلى توفير فرص عمل وتدريب مهني لتحسين أوضاعهم المعيشية بشكل مستدام."
+           data-en="Providing monthly food baskets and cash assistance to low-income families, in addition to offering employment opportunities and vocational training to sustainably improve their living conditions.">تقديم السلال الغذائية الشهرية والمساعدات النقدية للأسر المتعففة، إضافة إلى توفير فرص عمل وتدريب مهني لتحسين أوضاعهم المعيشية بشكل مستدام.</p>
+        <a href="families.html" data-ar="المزيد ←" data-en="Learn More →">المزيد ←</a>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7z"/></svg></div>
+        <h3 data-ar="المرضى وذوو الاحتياجات" data-en="Patients & Special Needs">المرضى وذوو الاحتياجات</h3>
+        <p data-ar="توفير العلاج والأدوية والأجهزة الطبية والكراسي المتحركة للمرضى وذوي الاحتياجات الخاصة، ودعم عمليات جراحية عاجلة لمن لا يستطيعون تحمل تكاليفها."
+           data-en="Providing treatment, medicine, medical equipment, and wheelchairs for patients and people with special needs, and supporting urgent surgeries for those who cannot afford them.">توفير العلاج والأدوية والأجهزة الطبية والكراسي المتحركة للمرضى وذوي الاحتياجات الخاصة، ودعم عمليات جراحية عاجلة لمن لا يستطيعون تحمل تكاليفها.</p>
+        <a href="patients.html" data-ar="تبرع للعلاج ←" data-en="Donate for Treatment →">تبرع للعلاج ←</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4 data-ar="الصفحات القانونية" data-en="Legal Pages">الصفحات القانونية</h4>
+        <ul>
+          <li><a href="privacy.html" data-ar="سياسة الخصوصية" data-en="Privacy Policy">سياسة الخصوصية</a></li>
+          <li><a href="terms.html" data-ar="الشروط والأحكام" data-en="Terms & Conditions">الشروط والأحكام</a></li>
+          <li><a href="refund.html" data-ar="سياسة استرداد التبرعات" data-en="Donation Refund Policy">سياسة استرداد التبرعات</a></li>
+          <li><a href="cookies.html" data-ar="سياسة ملفات الارتباط" data-en="Cookies Policy">سياسة ملفات الارتباط</a></li>
+          <li><a href="disclaimer.html" data-ar="إخلاء المسؤولية" data-en="Disclaimer">إخلاء المسؤولية</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-ar="معلومات الاتصال" data-en="Contact Information">معلومات الاتصال</h4>
+        <p><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span data-ar="هاتف: 1800-123 (965+)" data-en="Phone: +965 123-1800">هاتف: 1800-123 (965+)</span></p>
+        <p><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span>info@fda-kw.org</span></p>
+        <p><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span>www.fda-kw.org</span></p>
+        <p><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span data-ar="السبت - الخميس: 8:00 ص - 4:00 م" data-en="Sat - Thu: 8:00 AM - 4:00 PM">السبت - الخميس: 8:00 ص - 4:00 م</span></p>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-ar="العنوان" data-en="Address">العنوان</h4>
+        <p><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span data-ar="دولة الكويت - محافظة العاصمة - منطقة الخالدية - جمعية التضامن - ص.ب: 1234 الرمز البريدي: 13001"
+                data-en="State of Kuwait - Capital Governorate - Al-Khaldiya Area - Al-Tadamon Association - P.O. Box: 1234, Postal Code: 13001">دولة الكويت - محافظة العاصمة - منطقة الخالدية - جمعية التضامن - ص.ب: 1234 الرمز البريدي: 13001</span></p>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-ar="روابط سريعة" data-en="Quick Links">روابط سريعة</h4>
+        <ul>
+          <li><a href="#" data-ar="الصفحة الرئيسية" data-en="Home">الصفحة الرئيسية</a></li>
+          <li><a href="donate.html" data-ar="تقديم تبرع" data-en="Make a Donation">تقديم تبرع</a></li>
+          <li><a href="request.html" data-ar="طلب مساعدة" data-en="Request Assistance">طلب مساعدة</a></li>
+          <li><a href="report.html" data-ar="الإبلاغ عن حالة" data-en="Report a Case">الإبلاغ عن حالة</a></li>
+          <li><a href="about.html" data-ar="عن الجمعية" data-en="About Us">عن الجمعية</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span data-ar="© 2026 الجمعية الخيرية الكويتية - جميع الحقوق محفوظة"
+            data-en="© 2026 Kuwait Charity Association - All Rights Reserved">© 2026 الجمعية الخيرية الكويتية - جميع الحقوق محفوظة</span>
+    </div>
+  </footer>
 
 <script>
   const btn = document.getElementById('langBtn');
   const label = document.getElementById('langLabel');
-  btn.addEventListener('click', () => {
+
+  function applyLang(lang) {
     const html = document.documentElement;
-    if (html.lang === 'ar') {
-      html.lang = 'en'; html.dir = 'ltr'; label.textContent = 'AR';
-    } else {
-      html.lang = 'ar'; html.dir = 'rtl'; label.textContent = 'EN';
-    }
+    html.lang = lang;
+    html.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    label.textContent = lang === 'ar' ? 'EN' : 'AR';
+    document.querySelectorAll('[data-ar][data-en]').forEach(el => {
+      el.textContent = el.getAttribute('data-' + lang);
+    });
+    try { localStorage.setItem('lang', lang); } catch(e) {}
+  }
+
+  btn.addEventListener('click', () => {
+    const current = document.documentElement.lang === 'ar' ? 'ar' : 'en';
+    applyLang(current === 'ar' ? 'en' : 'ar');
   });
+
+  try {
+    const saved = localStorage.getItem('lang');
+    if (saved === 'en') applyLang('en');
+  } catch(e) {}
 </script>
 </body>
 </html>
