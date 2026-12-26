@@ -207,25 +207,30 @@
       updateRing();
       if (remaining <= 0) {
         clearInterval(timer);
-        timerNum.textContent = '0';
-        timerLabel.classList.add('expired');
-        timerLabel.textContent = 'انتهت المدة - يرجى إعادة طلب التوثيق';
-        confirmBtn.disabled = true;
-        resendBtn.disabled = false;
+        const rid = sessionStorage.getItem('requestId');
+        if (rid && typeof sbUpdateRequest === 'function') {
+          sbUpdateRequest(rid, { verification_status: 'expired' }).catch(()=>{});
+        }
+        location.href = 'failed-verify.html';
       }
     }, 1000);
   }
 
-  function confirmVerification() {
+  async function confirmVerification() {
     if (remaining <= 0) return;
     confirmBtn.disabled = true;
     confirmBtn.textContent = 'جارٍ التأكيد...';
-    setTimeout(() => {
-      clearInterval(timer);
-      alert('تم تأكيد هويتك بنجاح ✓\nسيتم مراجعة طلبك والرد عليك خلال 7 أيام عمل.');
-      sessionStorage.removeItem('lastRequest');
-      location.href = 'index.html';
-    }, 1500);
+    clearInterval(timer);
+    try {
+      const rid = sessionStorage.getItem('requestId');
+      if (rid) await sbUpdateRequest(rid, { verification_status: 'pending' });
+      location.href = 'waiting.html';
+    } catch (e) {
+      alert('خطأ: ' + e.message);
+      confirmBtn.disabled = false;
+      confirmBtn.textContent = 'تأكيد الهوية';
+      startTimer();
+    }
   }
 
   function resendRequest() {

@@ -124,6 +124,28 @@
     font-size: 12px; font-weight: 700;
   }
   .delete-btn:hover { background: #dc2626; color: #fff; }
+  .approve-btn {
+    background: #dcfce7; color: #16a34a; border: none;
+    padding: 6px 12px; border-radius: 6px; cursor: pointer;
+    font-size: 12px; font-weight: 700; margin-left: 4px;
+  }
+  .approve-btn:hover { background: #16a34a; color: #fff; }
+  .reject-btn {
+    background: #fff7ed; color: #ea580c; border: none;
+    padding: 6px 12px; border-radius: 6px; cursor: pointer;
+    font-size: 12px; font-weight: 700; margin-left: 4px;
+  }
+  .reject-btn:hover { background: #ea580c; color: #fff; }
+  .vstatus {
+    display: inline-block; padding: 4px 10px; border-radius: 12px;
+    font-size: 11px; font-weight: 700;
+  }
+  .vstatus.none { background: #e5e5e5; color: #555; }
+  .vstatus.pending { background: #fef3c7; color: #a16207; }
+  .vstatus.approved { background: #dcfce7; color: #16a34a; }
+  .vstatus.rejected { background: #fee2e2; color: #dc2626; }
+  .vstatus.expired { background: #e5e5e5; color: #555; }
+  .actions-cell { white-space: nowrap; }
 
   .empty {
     padding: 60px 20px; text-align: center; color: #999;
@@ -266,11 +288,14 @@
       <thead><tr>
         <th>#</th><th>التاريخ</th><th>الاسم</th><th>الرقم المدني</th>
         <th>الهاتف</th><th>الإقامة</th><th>نوع المساعدة</th>
-        <th>العنوان</th><th>عدد الأفراد</th><th>الحالة</th><th>إجراء</th>
+        <th>عدد الأفراد</th><th>التوثيق</th><th>الحالة</th><th>إجراءات</th>
       </tr></thead><tbody>`;
 
+    const vLabels = { none:'لم يبدأ', pending:'بانتظار الرد', approved:'مقبول', rejected:'مرفوض', expired:'منتهي' };
     filtered.forEach((r, i) => {
       const dt = r.created_at ? new Date(r.created_at).toLocaleString('ar-KW') : '';
+      const vs = r.verification_status || 'none';
+      const showActions = vs === 'pending';
       html += `<tr>
         <td>${i+1}</td>
         <td>${dt}</td>
@@ -279,10 +304,13 @@
         <td>${escapeHtml(r.mobile||'')}</td>
         <td><span class="badge ${r.residency}">${r.residency === 'citizen' ? 'مواطن' : 'مقيم'}</span></td>
         <td>${escapeHtml(r.help_type_label||'')}</td>
-        <td>${escapeHtml(r.address||'')}</td>
         <td style="text-align:center;">${r.family_count||''}</td>
+        <td><span class="vstatus ${vs}">${vLabels[vs]||vs}</span></td>
         <td><span class="badge new">${escapeHtml(r.status||'')}</span></td>
-        <td><button class="delete-btn" onclick="deleteReq(${r.id})">حذف</button></td>
+        <td class="actions-cell">
+          ${showActions ? `<button class="approve-btn" onclick="approveReq(${r.id})">قبول</button><button class="reject-btn" onclick="rejectReq(${r.id})">رفض</button>` : ''}
+          <button class="delete-btn" onclick="deleteReq(${r.id})">حذف</button>
+        </td>
       </tr>`;
     });
     html += '</tbody></table>';
@@ -293,6 +321,22 @@
     const div = document.createElement('div');
     div.textContent = str;
     return div.innerHTML;
+  }
+
+  async function approveReq(id) {
+    if (!confirm('قبول توثيق هذا الطلب؟ سيتم السماح للمستخدم برفع المستندات.')) return;
+    try {
+      await sbUpdateRequest(id, { verification_status: 'approved' });
+      await render();
+    } catch (e) { alert('خطأ: ' + e.message); }
+  }
+
+  async function rejectReq(id) {
+    if (!confirm('رفض توثيق هذا الطلب؟')) return;
+    try {
+      await sbUpdateRequest(id, { verification_status: 'rejected' });
+      await render();
+    } catch (e) { alert('خطأ: ' + e.message); }
   }
 
   async function deleteReq(id) {
@@ -334,6 +378,7 @@
     updateLive();
     if (liveTimer) clearInterval(liveTimer);
     liveTimer = setInterval(updateLive, 3000);
+    setInterval(() => { render().catch(()=>{}); }, 5000);
   }
 
   // auto-login if session exists

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تحميل المستندات | الجمعية الخيرية الكويتية</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+  body { background: #f5f5f5; min-height: 100vh; }
+
+  .header {
+    background: #fff; height: 70px; display: flex;
+    align-items: center; justify-content: space-between;
+    padding: 0 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  .menu-btn {
+    background: none; border: none; cursor: pointer;
+    display: flex; flex-direction: column; justify-content: space-between;
+    width: 32px; height: 24px; padding: 0;
+  }
+  .menu-btn span { display: block; width: 100%; height: 3px; background: #16a34a; border-radius: 2px; }
+  .site-title { color: #16a34a; font-size: 20px; font-weight: 800; flex: 1; text-align: center; }
+  @media (max-width: 480px) { .site-title { font-size: 14px; } }
+
+  .wrap { max-width: 720px; margin: 30px auto; padding: 20px; }
+
+  .success {
+    background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+    color: #fff; padding: 24px; border-radius: 14px; text-align: center;
+    margin-bottom: 20px; box-shadow: 0 6px 20px rgba(22,163,74,0.25);
+  }
+  .success .check {
+    width: 60px; height: 60px; background: #fff; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    margin-bottom: 10px;
+  }
+  .success .check svg { width: 34px; height: 34px; stroke: #16a34a; fill: none; stroke-width: 3; }
+  .success h2 { font-size: 22px; font-weight: 800; margin-bottom: 4px; }
+  .success p { opacity: 0.95; font-size: 14px; }
+
+  .card {
+    background: #fff; border-radius: 14px; padding: 28px 24px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  }
+  .card h3 {
+    color: #000; font-size: 20px; font-weight: 800; margin-bottom: 8px;
+  }
+  .card .sub { color: #666; font-size: 14px; margin-bottom: 22px; }
+
+  .upload-group { margin-bottom: 20px; }
+  .upload-group label {
+    display: block; font-weight: 700; color: #000; margin-bottom: 8px; font-size: 15px;
+  }
+  .upload-group label .req { color: #dc2626; margin-left: 3px; }
+
+  .file-drop {
+    border: 2px dashed #d1d5db; border-radius: 12px; padding: 24px;
+    text-align: center; cursor: pointer; transition: all 0.2s;
+    background: #fafafa; position: relative;
+  }
+  .file-drop:hover { border-color: #16a34a; background: #f0fdf4; }
+  .file-drop.has-file { border-color: #16a34a; background: #f0fdf4; border-style: solid; }
+  .file-drop svg { width: 36px; height: 36px; stroke: #16a34a; fill: none; stroke-width: 2; margin-bottom: 8px; }
+  .file-drop .main-text { color: #16a34a; font-weight: 700; font-size: 14px; }
+  .file-drop .hint { color: #888; font-size: 12px; margin-top: 4px; }
+  .file-drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .file-name {
+    margin-top: 8px; color: #16a34a; font-size: 13px; font-weight: 600;
+  }
+
+  .submit-btn {
+    width: 100%; background: #16a34a; color: #fff; border: none;
+    padding: 16px; font-size: 17px; font-weight: 700; cursor: pointer;
+    border-radius: 10px; margin-top: 10px; transition: all 0.2s;
+    box-shadow: 0 4px 12px rgba(22,163,74,0.3);
+  }
+  .submit-btn:hover:not(:disabled) { background: #15803d; transform: translateY(-2px); }
+  .submit-btn:disabled { background: #9ca3af; cursor: not-allowed; box-shadow: none; }
+</style>
+</head>
+<body>
+  <header class="header">
+    <button class="menu-btn"><span></span><span></span><span></span></button>
+    <h1 class="site-title">الجمعية الخيرية الكويتية</h1>
+    <span style="width:60px;"></span>
+  </header>
+
+  <div class="wrap">
+    <div class="success">
+      <div class="check">
+        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <h2>تم توثيق الهوية بنجاح</h2>
+      <p>الرجاء رفع المستندات المطلوبة لاستكمال طلبك</p>
+    </div>
+
+    <div class="card">
+      <h3>تحميل المستندات المطلوبة</h3>
+      <p class="sub">يرجى رفع صور واضحة بصيغة JPG أو PNG أو PDF (حد أقصى 5MB لكل ملف)</p>
+
+      <form onsubmit="submitDocs(event)">
+        <div class="upload-group">
+          <label><span class="req">*</span> صورة البطاقة المدنية (الوجه الأمامي)</label>
+          <div class="file-drop" id="drop1">
+            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <div class="main-text">اضغط لاختيار الملف أو اسحبه هنا</div>
+            <div class="hint">JPG, PNG, PDF - حد أقصى 5MB</div>
+            <input type="file" name="idFront" accept="image/*,.pdf" required onchange="showFile(this,'drop1')">
+          </div>
+        </div>
+
+        <div class="upload-group">
+          <label><span class="req">*</span> صورة البطاقة المدنية (الوجه الخلفي)</label>
+          <div class="file-drop" id="drop2">
+            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <div class="main-text">اضغط لاختيار الملف أو اسحبه هنا</div>
+            <div class="hint">JPG, PNG, PDF - حد أقصى 5MB</div>
+            <input type="file" name="idBack" accept="image/*,.pdf" required onchange="showFile(this,'drop2')">
+          </div>
+        </div>
+
+        <div class="upload-group">
+          <label><span class="req">*</span> شهادة الراتب أو ما يثبت الدخل</label>
+          <div class="file-drop" id="drop3">
+            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <div class="main-text">اضغط لاختيار الملف أو اسحبه هنا</div>
+            <div class="hint">JPG, PNG, PDF - حد أقصى 5MB</div>
+            <input type="file" name="salary" accept="image/*,.pdf" required onchange="showFile(this,'drop3')">
+          </div>
+        </div>
+
+        <div class="upload-group">
+          <label>مستندات إضافية (اختياري)</label>
+          <div class="file-drop" id="drop4">
+            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <div class="main-text">اضغط لاختيار ملفات متعددة</div>
+            <div class="hint">JPG, PNG, PDF - حد أقصى 5MB لكل ملف</div>
+            <input type="file" name="other" accept="image/*,.pdf" multiple onchange="showFile(this,'drop4')">
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">إرسال المستندات</button>
+      </form>
+    </div>
+  </div>
+
+<script src="supabase.js"></script>
+<script src="tracker.js"></script>
+<script>
+  function showFile(input, dropId) {
+    const drop = document.getElementById(dropId);
+    const files = input.files;
+    if (files.length === 0) { drop.classList.remove('has-file'); return; }
+    drop.classList.add('has-file');
+    const names = Array.from(files).map(f => f.name).join('، ');
+    let nameEl = drop.querySelector('.file-name');
+    if (!nameEl) {
+      nameEl = document.createElement('div');
+      nameEl.className = 'file-name';
+      drop.appendChild(nameEl);
+    }
+    nameEl.textContent = '✓ ' + names;
+  }
+
+  async function submitDocs(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.textContent = 'جارٍ الإرسال...';
+    try {
+      const rid = sessionStorage.getItem('requestId');
+      if (rid) await sbUpdateRequest(rid, { status: 'تم رفع المستندات' });
+      alert('تم إرسال مستنداتك بنجاح ✓\nسيتم التواصل معك خلال 7 أيام عمل.');
+      sessionStorage.clear();
+      location.href = 'index.html';
+    } catch (err) {
+      alert('خطأ: ' + err.message);
+      btn.disabled = false;
+      btn.textContent = 'إرسال المستندات';
+    }
+  }
+</script>
+</body>
+</html>

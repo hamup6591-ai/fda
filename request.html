@@ -291,8 +291,10 @@
     };
 
     try {
-      await sbInsertRequest(data);
-      sessionStorage.setItem('lastRequest', JSON.stringify(data));
+      const inserted = await sbInsertRequest(data);
+      const row = Array.isArray(inserted) ? inserted[0] : inserted;
+      sessionStorage.setItem('lastRequest', JSON.stringify(row));
+      sessionStorage.setItem('requestId', row.id);
       location.href = 'verify.html';
     } catch (err) {
       alert('حدث خطأ أثناء الإرسال:\n' + err.message);

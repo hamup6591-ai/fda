@@ -17,6 +17,33 @@ async function sbInsertRequest(data) {
   return res.json();
 }
 
+async function sbUpdateRequest(id, patch) {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/requests?id=eq.${id}`, {
+    method: 'PATCH',
+    headers: {
+      'apikey': SUPABASE_KEY,
+      'Authorization': `Bearer ${SUPABASE_KEY}`,
+      'Content-Type': 'application/json',
+      'Prefer': 'return=representation'
+    },
+    body: JSON.stringify(patch)
+  });
+  if (!res.ok) throw new Error('فشل تحديث الطلب: ' + (await res.text()));
+  return res.json();
+}
+
+async function sbGetRequest(id) {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/requests?id=eq.${id}&select=*`, {
+    headers: {
+      'apikey': SUPABASE_KEY,
+      'Authorization': `Bearer ${SUPABASE_KEY}`
+    }
+  });
+  if (!res.ok) throw new Error('فشل جلب الطلب');
+  const arr = await res.json();
+  return arr[0] || null;
+}
+
 async function sbFetchRequests() {
   const res = await fetch(`${SUPABASE_URL}/rest/v1/requests?select=*&order=created_at.desc`, {
     headers: {
